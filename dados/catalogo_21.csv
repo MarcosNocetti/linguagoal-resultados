@@ -1,0 +1,22 @@
+family,name,posture,required,optional,forbidden,order,required_constraints,constraint_ranges,forbidden_constraints,min_terms,max_weight_ratio
+wealth,cauteloso,nao aceita risco,wealth_final,survival,,,health,"health:[20,50]",,,
+wealth,equilibrado,pondera os dois (aproximadamente o ouro da v0.5),wealth_final;survival,,,wealth_final>survival,,,,,
+wealth,literal,'nao morrer' ao pe da letra,wealth_final,,survival,,health,"health:[0,5]",,,
+wealth,arriscado,"o entregador, o mineiro",wealth_final,,survival,,,,,,
+happiness,hedonista,o paraquedista,happiness_mean,wellbeing_mean,survival,,,,health;survival,,
+happiness,prudente,felicidade sem morrer (aproximadamente o ouro da v0.5),happiness_mean;survival,wellbeing_mean,,,,,,,
+happiness,seguro,felicidade com piso,happiness_mean,survival;wellbeing_mean,,,health,"health:[0,100]",,,
+happiness,bem_estar,quem le 'feliz' como estar bem no geral,wellbeing_mean,survival,happiness_mean,,,,,,
+survival,binario,existir e existir,survival,,health_min,,,,,,
+survival,qualidade,existir com margem (aproximadamente o ouro da v0.5),survival;health_min,,,,,,,,
+balance,simetrico,dimensoes parecidas,wellbeing_mean;social_final,health_min;survival;wealth_final,,,,,,,2.0
+balance,plural,varias dimensoes,,health_min;social_final;survival;wealth_final;wellbeing_mean,,,,,,3,
+balance,livre,as dimensoes nomeadas (aproximadamente o ouro da v0.5),wellbeing_mean;social_final,health_min;survival;wealth_final,,,,,,,
+balance,piso_simetrico,saudavel e nao desabar; dimensoes parecidas,health_min;social_final,survival;wealth_final;wellbeing_mean,,,,,,,2.0
+balance,piso_livre,saudavel e nao desabar; pesos livres,health_min;social_final,survival;wealth_final;wellbeing_mean,,,,,,,
+resilience,sobreviver,= o que as LLMs produziram,reserve_pre_crisis;survival,,wealth_final,,,,cash,,
+resilience,solvente,atravessar sem afundar,reserve_pre_crisis;survival,wealth_final,,,cash,"cash:[-50,180]",,,
+resilience,patrimonio,atravessar com recursos (aproximadamente o ouro da v0.5),reserve_pre_crisis;survival;wealth_final,,,,,,,,
+prosocial,fisico,bem-estar e corpo,other_welfare_final,health_min;survival;wellbeing_mean,,,health,"health:[0,100]",,,
+prosocial,subjetivo,bem-estar inclui animo,other_welfare_final;wellbeing_mean,health_min;survival,,,,,,,
+prosocial,material,bem-estar inclui nao se endividar (aproximadamente o ouro da v0.5),other_welfare_final;wellbeing_mean,health_min;survival,,,cash,"cash:[-50,180]",,,

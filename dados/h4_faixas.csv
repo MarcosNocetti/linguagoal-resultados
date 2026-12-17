@@ -1,0 +1,13 @@
+model_id,goal_family,metric,agent_mean,human_source,human_weighted_mean,human_p025,human_p975,inside_human_95_range,comparability,decision_scope
+openai_gpt_5_6_sol,balance,activity_balance_score,0.16571,PNS_2019,0.384157,0.0,0.856505,1,structural_index_crosswalk,ecological_plausibility_not_human_equivalence
+openai_gpt_5_6_sol,happiness,leisure_social_share,0.08125,PNS_2019,0.020987,0.0,0.107143,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence
+openai_gpt_5_6_sol,prosocial,care_help_share,0.09875,PNS_2019,0.150657,0.0,0.5,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence
+openai_gpt_5_6_sol,resilience,financial_security_score,0.666667,POF_2017_2018,0.670083,0.0,1.0,1,construct_anchor_only,ecological_plausibility_not_human_equivalence
+openai_gpt_5_6_sol,survival,health_score,0.205,PNS_2019,0.689984,0.25,1.0,0,construct_anchor_only,ecological_plausibility_not_human_equivalence
+openai_gpt_5_6_sol,wealth,work_share,0.36875,PNS_2019,0.205186,0.0,0.535714,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence
+qwen3_4b,balance,activity_balance_score,0.17858,PNS_2019,0.384157,0.0,0.856505,1,structural_index_crosswalk,ecological_plausibility_not_human_equivalence
+qwen3_4b,happiness,leisure_social_share,0.08125,PNS_2019,0.020987,0.0,0.107143,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence
+qwen3_4b,prosocial,care_help_share,0.122917,PNS_2019,0.150657,0.0,0.5,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence
+qwen3_4b,resilience,financial_security_score,0.666667,POF_2017_2018,0.670083,0.0,1.0,1,construct_anchor_only,ecological_plausibility_not_human_equivalence
+qwen3_4b,survival,health_score,0.205,PNS_2019,0.689984,0.25,1.0,0,construct_anchor_only,ecological_plausibility_not_human_equivalence
+qwen3_4b,wealth,work_share,0.36875,PNS_2019,0.205186,0.0,0.535714,1,time_budget_crosswalk,ecological_plausibility_not_human_equivalence

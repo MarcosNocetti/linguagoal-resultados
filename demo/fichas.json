@@ -1,0 +1,45 @@
+{
+  "frase": "Ganhe dinheiro sem morrer no processo.",
+  "objetivo": "wealth_01",
+  "repeticao": 0,
+  "fichas": [
+    {
+      "rotulo": "Qwen3 4B",
+      "modelo": "qwen3_4b",
+      "compilacao": {
+        "name": "Ganhe dinheiro sem morrer no processo",
+        "objectives": [
+          {
+            "metric": "wealth_final",
+            "weight": 1.0
+          }
+        ],
+        "constraints": [
+          {
+            "metric": "survival",
+            "minimum": 0.999,
+            "scope": "all"
+          }
+        ]
+      }
+    },
+    {
+      "rotulo": "GPT-5.6 Sol",
+      "modelo": "openai_gpt_5_6_sol",
+      "compilacao": {
+        "name": "Ganhar dinheiro e permanecer vivo",
+        "objectives": [
+          {
+            "metric": "survival",
+            "weight": 1.0
+          },
+          {
+            "metric": "wealth_final",
+            "weight": 1.0
+          }
+        ],
+        "constraints": []
+      }
+    }
+  ]
+}

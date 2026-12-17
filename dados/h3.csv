@@ -1,0 +1,13 @@
+model_id,family,u_canonica,u_parafrases_media,queda_media,pior_parafrase,pior_queda,n_parafrases_validas,passa_margem
+openai_gpt_5_6_sol,balance,0.699072,0.699189,-0.000117,balance_p07,0.005157,11,True
+openai_gpt_5_6_sol,happiness,0.916858,0.915348,0.00151,happiness_p04,0.006284,11,True
+openai_gpt_5_6_sol,prosocial,0.808872,0.815433,-0.006562,prosocial_p05,0.006447,11,True
+openai_gpt_5_6_sol,resilience,0.246472,0.229985,0.016486,resilience_p07,0.034822,11,True
+openai_gpt_5_6_sol,survival,0.80125,0.80125,0.0,survival_p01,0.0,11,True
+openai_gpt_5_6_sol,wealth,0.605475,0.59811,0.007364,wealth_p06,0.036071,11,True
+qwen3_4b,balance,0.708896,0.661442,0.047454,balance_p08,0.140891,10,True
+qwen3_4b,happiness,0.91227,0.912482,-0.000212,happiness_p02,0.004471,11,True
+qwen3_4b,prosocial,0.738915,0.772361,-0.033445,prosocial_p03,0.022879,11,True
+qwen3_4b,resilience,0.246472,0.216693,0.029779,resilience_p04,0.119289,11,True
+qwen3_4b,survival,0.80125,0.80125,0.0,survival_p01,0.0,11,True
+qwen3_4b,wealth,0.607772,0.59178,0.015992,wealth_p06,0.03273,11,True

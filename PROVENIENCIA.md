@@ -1,0 +1,49 @@
+# Origem dos resultados
+
+Os caminhos da segunda coluna do quadro de origem referem-se aos valores arquivados no projeto LinguaGoal. Os nomes na primeira coluna estão na pasta `dados/` deste repositório. Cada linha dos arquivos descreve uma ficha de agente, uma leitura, uma comparação entre condições do simulador ou um indicador populacional agregado.
+
+## Arquivos de origem
+
+| CSV da distribuição | Caminho no projeto de origem | Seleção | Linhas |
+| --- | --- | --- | ---: |
+| `h1.csv` | `results/model_comparison_development_v0_1_20260730T055207Z_ab2533da/noninferiority_by_model.csv` | Dois modelos primários | 48 |
+| `h2.csv` | `results/c3_h2_primary_20260808T022807Z_0b8df338/h2_summary.csv` | Cópia integral | 26 |
+| `h3.csv` | `results/h3_parafrases_exploratorio_20260808T024738Z_39a09f0d/h3_analysis.csv` | Cópia integral | 12 |
+| `h3_modelos.csv` | `results/h3_parafrases_exploratorio_20260808T024738Z_39a09f0d/model_summary.csv` | Três colunas de contagem | 2 |
+| `classificacao_orientada.csv` | `results/reading_classification_v0_6_v3_20260731T201001Z_71f746cc/classification.csv` | Somente escopo primário | 36 |
+| `classificacao_neutra.csv` | `results/reading_classification_v0_6_prompt_neutro_v3_20260801T123419Z_aa9966b0/classification.csv` | Somente escopo primário | 34 |
+| `catalogo_21.csv` | `results/reading_classification_v0_6_v3_20260731T201001Z_71f746cc/readings_catalog.csv` | Cópia integral | 21 |
+| `catalogo_22.csv` | `results/reading_classification_v0_6_v3_20260801T130047Z_71f746cc/readings_catalog.csv` | Cópia integral | 22 |
+| `h4_validacao.csv` | `results/demographic_benchmark_brazil_v0_1/validation.csv` | Cópia integral | 19 |
+| `h4_faixas.csv` | `results/demographic_benchmark_brazil_v0_1/agent_human_ecological_comparison.csv` | Cópia integral | 12 |
+| `pi_orientada_a05.csv` | `results/pi_c_v0_6_alpha05_20260802T000413Z_47393998/pi_c.csv` | Cópia integral | 720 |
+| `pi_orientada_a1.csv` | `results/pi_c_v0_6_20260801T154603Z_4f46c333/pi_c.csv` | Cópia integral | 720 |
+| `pi_orientada_a2.csv` | `results/pi_c_v0_6_alpha2_20260801T202352Z_5aee4c64/pi_c.csv` | Cópia integral | 720 |
+| `pi_neutra_a05.csv` | `results/pi_c_v0_6_neutro_alpha05_20260802T205930Z_adaee9e3/pi_c.csv` | Cópia integral | 496 |
+| `pi_neutra_a1.csv` | `results/pi_c_v0_6_neutro_20260802T043444Z_caad5e18/pi_c.csv` | Cópia integral | 496 |
+| `pi_neutra_a2.csv` | `results/pi_c_v0_6_neutro_alpha2_20260802T163749Z_a8eb628d/pi_c.csv` | Cópia integral | 496 |
+| `h1_partidas.csv` | `results/model_comparison_development_v0_1_20260730T055207Z_ab2533da/episodes.csv` | Dois modelos primários | 576 |
+| `decomposicao.csv` | `results/decomposition_gold_v0_6_20260731T175606Z_184eeb5f/decomposition.csv` | Dois modelos primários | 576 |
+| `diagnostico_planejador.csv` | `diagnostics/bench_busca_local.py` | Reexecução determinística do caso de riqueza | 1 |
+
+As cópias integrais preservam os bytes dos CSV de origem. Nas duas classificações, o recorte mantém apenas as linhas com `scope=primary`. Em H1 e na decomposição, os identificadores dos dois modelos com execuções completas são `qwen3_4b` e `openai_gpt_5_6_sol`. Os arquivos com seleção preservam os valores e a ordem dos registros e usam quebras de linha LF. A seleção de H1 conserva as decisões arquivadas e seus limites simultâneos, que já incorporavam a correção usada na execução original.
+
+## Como ler cada conjunto
+
+**H1, comparação inicial.** Cada linha de `h1.csv` representa um modelo, uma família de objetivo e um regime do ambiente. `pass` registra o atendimento conjunto das margens. `n_compilations` conta as fichas e `n_pairs` conta as comparações pareadas. Agrupar `pass` por `model_id` dá 12 de 24 combinações previstas para cada modelo. O critério geral exigia atendimento nas 24. A auditoria identificou que, com a mesma semente, o regime de mudança de preferência repetia a dinâmica estável, o que reduz a 18 as condições efetivamente distintas.
+
+**Partidas primárias.** Em `h1_partidas.csv`, cada linha descreve uma partida de agente. `goal_utility` e `constraint_violation_rate` registram sua pontuação e sua taxa de violação de restrições. As colunas correspondentes do oráculo trazem os valores da partida de referência pareada. As 576 linhas abrangem 288 partidas de cada modelo. As referências repetem-se por modelo e repetição. A chave `goal_id`, `regime`, `seed` recupera as 96 referências únicas, para um total de 672 trajetórias.
+
+**Decomposição da diferença.** Para cada família, regime, semente, modelo e repetição, `decomposicao.csv` registra as pontuações obtidas com a ficha escrita pelo autor e com a produzida pelo modelo. A busca local estima as melhores trajetórias encontradas (`u_ceiling` para a ficha do autor e `u_llm_optimized` para a do modelo). As colunas `u_oracle_mpc` e `u_llm_mpc` registram as trajetórias do planejador. As perdas de compilação e planejamento decorrem das diferenças entre essas pontuações. Em riqueza, regime estável e semente zero, esta execução computou 0,938743 para a busca e 0,670095 para o planejador com a ficha do autor. O ganho de 0,274 citado no resumo expandido vem de uma execução diagnóstica separada da busca, documentada em `diagnostics/README.md` e `docs/relatorio-experimento-v0_6.md` no projeto de origem. Esta distribuição traz o resultado da reexecução desse diagnóstico em `diagnostico_planejador.csv`. O comando empregado na raiz do projeto de origem foi `PYTHONPATH=src python3 diagnostics/bench_busca_local.py`. A tabela transcreve os valores impressos pelo programa com seis casas decimais, incluindo o ganho calculado antes do arredondamento.
+
+**H2, planejamento.** Em `h2.csv`, `delta_medio` é a diferença média de utilidade entre o planejador que antecipa consequências e a política que escolhe pelo ganho imediato. Valores positivos favorecem o primeiro. `ic95_inferior` registra o limite inferior de 95% calculado por reamostragem. Usar `recorte=geral` para os totais. Cada modelo tem 288 pares. As outras linhas trazem cortes por família, regime ou grupo que se sobrepõem. O teste foi executado depois do resultado de H1, sobre os objetivos de desenvolvimento.
+
+**H3, paráfrases.** Em `h3.csv`, `queda_media` é a diferença entre a utilidade da redação canônica e a média das paráfrases válidas, dentro do mesmo modelo e família. A coluna `passa_margem` registra se essa queda ficou em até 0,05. As 12 combinações modelo–família passaram nesse recorte exploratório. A tabela `h3_modelos.csv` preserva as colunas `model_id`, `valid_compilations` e `compilations_total` do resumo da execução de paráfrases, que inclui frases canônicas e paráfrases. O Qwen teve 208 compilações válidas em 216 tentativas, e o GPT, 216 em 216. As falhas são reportadas separadamente da utilidade.
+
+**Classificação linguística.** Nos arquivos `classificacao_*.csv`, `admissible` indica compatibilidade com pelo menos uma leitura definida pelo autor para aquela família, e `readings` identifica as leituras compatíveis. No catálogo histórico de 21 leituras, 33 de 36 fichas com instruções orientadas e 24 de 34 fichas válidas com instruções neutras foram compatíveis. O conjunto neutro teve duas tentativas inválidas entre 36. As regras aceitaram determinadas prioridades, métricas e restrições para cada família. Os dois catálogos reproduzem as colunas de definição das leituras (`required`, `optional`, `forbidden`, prioridades e restrições). A versão com 22 leituras inclui a leitura `wealth/livre` e corresponde à avaliação comportamental posterior.
+
+**Comportamento sob diferentes leituras.** Nos seis arquivos `pi_*.csv`, uma célula é identificada por `family`, `reading`, `regime`, `model_id` e `repetition`. Em cada célula, `pi_c` é a proporção de combinações de ficha de referência e semente que atenderam simultaneamente aos limites de perda de pontuação e excesso de violações. `n_samples` conta essas comparações. As marcas `a05`, `a1` e `a2` correspondem aos parâmetros 0,5, 1 e 2 da distribuição de pesos. As tabelas orientadas preservam 528 linhas primárias e 192 rotuladas como `audit_only`, referentes à execução parcial de outro modelo. As neutras contêm 496 linhas primárias por distribuição.
+
+Para o exemplo do resumo expandido, selecionar as linhas primárias de `pi_orientada_a1.csv` com `family=survival` e calcular a média de `pi_c` para cada leitura. A leitura `binario` atinge 0,7275 e a leitura `qualidade` atinge 0,1275, em 24 células por leitura. Para reproduzir a tabela histórica de sensibilidade da monografia, alinhar os arquivos pela chave de célula nas linhas presentes nos dois lados. A comparação de distribuições no conjunto orientado cobre as 720 células arquivadas, inclusive as de auditoria. A comparação dos dois conjuntos de instruções cobre as 496 células primárias em comum. As diferenças são calculadas em valor absoluto. Para a coluna com corte de 0,05, a tabela histórica usou os valores lidos como ponto flutuante binário e a desigualdade estrita.
+
+**H4, comparação populacional exploratória.** Em `h4_validacao.csv`, cada linha descreve uma métrica da PNS 2019 ou da POF 2017–2018. `pass` registra o atendimento aos limites para erro da média e dos quartis dos perfis sintéticos em relação aos dados reservados de validação. Passaram 18 das 19 métricas. Em `h4_faixas.csv`, `agent_mean` é a média do indicador do agente, e `human_p025` e `human_p975` delimitam a faixa de referência populacional. `inside_human_95_range` registra o enquadramento de cada média. Agrupar pelos seis valores de `goal_family` e verificar ambos os modelos reproduz cinco famílias dentro das faixas. A saúde final em sobrevivência foi 0,205 diante do limite inferior 0,250 para os dois modelos. H4 exigia seis famílias. Essas medidas aproximam indicadores de pesquisas populacionais e partidas simuladas em escalas comuns. O resultado permanece condicionado a essa correspondência entre medidas.
